@@ -19,7 +19,7 @@ function renderRecipes(recipes) {
     recipes.forEach((recipe) => {
       const col = document.createElement("div");
       col.className =
-        "column is-one-quarter-desktop is-half-tablet is-full-mobile";
+        "column is-full-mobile is-half-tablet is-one-third-desktop is-one-quarter-widescreen recipe-item";
 
       col.innerHTML = `
   <div class="card recipe-card">
@@ -99,11 +99,10 @@ function showRecipeDetails(recipe) {
         `;
   panel.classList.remove("is-hidden");
   panel.scrollIntoView({ behavior: "smooth" });
+  document.getElementById("closeBtn").addEventListener("click", closeDetails);
 }
 function closeDetails() {
   const panel = document.getElementById("detailsPanel");
   panel.classList.add("is-hidden");
   panel.innerHTML = "";
 }
-
-window.closeDetails = closeDetails;
